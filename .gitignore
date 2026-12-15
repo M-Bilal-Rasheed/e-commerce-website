@@ -1,2 +1,7 @@
 node_modules
 *.env
+
+# local notes (not part of the project)
+FRONTEND_EXPLANATION.txt
+INTERVIEW_QA.md
+PROJECT_EXPLANATION.md
