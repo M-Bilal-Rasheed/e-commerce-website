@@ -26,7 +26,8 @@ const List = ({ token }) => {
 
   }
 
-  const removeProduct = async (id) => {
+  const removeProduct = async (id, name) => {
+    if (!window.confirm(`Delete "${name}"? This cannot be undone.`)) return
     try {
 
       const response = await axios.post(backendUrl + '/api/product/remove', { id }, { headers: { token } })
@@ -78,7 +79,7 @@ const List = ({ token }) => {
               <p>{item.name}</p>
               <p>{item.category}</p>
               <p>{currency}{item.price}</p>
-              <p onClick={()=>removeProduct(item._id)} className='text-right md:text-center cursor-pointer text-lg'>X</p>
+              <p onClick={()=>removeProduct(item._id, item.name)} className='text-right md:text-center cursor-pointer text-lg'>X</p>
             </div>
           ))
         }

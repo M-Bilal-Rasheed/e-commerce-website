@@ -1,11 +1,21 @@
 import orderModel from "../models/orderModel.js"
 import userModel from "../models/userModel.js";
+import productModel from "../models/productModel.js";
+import { buildOrder, DELIVERY_CHARGE } from "../utils/orderItems.js";
 import Stripe from 'stripe'
 
 //global variables
 
 const currency = 'pkr'
-const deliveryCharge = 10
+const deliveryCharge = DELIVERY_CHARGE
+
+// price the order from the database, never from the request
+const priceOrder = async (requestedItems) => {
+    const ids = Array.isArray(requestedItems) ? requestedItems.map((item) => String(item?._id ?? '')) : []
+    const products = await productModel.find({ _id: { $in: ids.filter((id) => /^[a-f0-9]{24}$/i.test(id)) } })
+    const productsById = new Map(products.map((product) => [String(product._id), product]))
+    return buildOrder(requestedItems, productsById, deliveryCharge)
+}
 
 // GATEWAY INItialized
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
@@ -16,7 +26,8 @@ const placeOrder = async (req, res) => {
 
     try {
 
-        const { userId, items, amount, address } = req.body;
+        const { userId, address } = req.body;
+        const { items, amount } = await priceOrder(req.body.items)
 
         const orderData = {
             userId,
@@ -48,7 +59,8 @@ const placeOrder = async (req, res) => {
 const placeOrderStripe = async (req, res) => {
 
     try {
-         const { userId, items, amount, address } = req.body;
+         const { userId, address } = req.body;
+         const { items, amount } = await priceOrder(req.body.items)
          const {origin} = req.headers
           const orderData = {
             userId,

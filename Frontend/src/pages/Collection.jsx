@@ -83,7 +83,7 @@ const Collection = () => {
     </p>
   {/* category filter */}
     <div className={`border border-black-300 pl-5 py-3 mt-6 ${showFilter?'':'hidden'} sm:block`}>
-   <p className='mb-3 text-sm font-medium'>CATEORIES</p>
+   <p className='mb-3 text-sm font-medium'>CATEGORIES</p>
    <div className='flex flex-col gap-2 text-sm font-light text-gray-700'>
     <p className='flex gap-2'>
       <input className='w-3' type="checkbox" value={'Men'} onChange={togglecategory} /> Men
@@ -121,13 +121,16 @@ const Collection = () => {
       <Title text1={'ALL'} text2={'COLLECTIONS'}/>
       {/* product sort */}
       <select onChange={(e)=>setSortType(e.target.value)} className='border-2 border-gray-300 text-sm px-2'>
-        <option value="relavent">Sort by: Relavent</option>
+        <option value="relavent">Sort by: Relevant</option>
         <option value="low-high">Sort by: Low to High</option>
         <option value="high-low">Sort by: High to Low</option>
       </select>
     </div>
 
     {/* Map Products */}
+     {products.length > 0 && filterProducts.length === 0 && (
+       <p className='py-16 text-center text-gray-500'>No products match your search or filters.</p>
+     )}
      <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 gap-y-6'>
        {
         filterProducts.map((item,index)=>(

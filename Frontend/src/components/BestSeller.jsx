@@ -17,7 +17,7 @@ const BestSeller = () => {
       <div className='text-center text-3xl py-8'>
          <Title text1={'BEST'} text2={'SELLERS'}/>
          <p className='w-3/4 m-auto text-xs sm:text-sm md:text-base text-gray-600'>
-            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Veniam sit autem doloribus delectus nemo adipisci accusantium! Vero at molliti
+            Our most-loved pieces, picked again and again by our customers.
          </p>
       </div>
 
@@ -25,7 +25,7 @@ const BestSeller = () => {
 
         {
           bestSeller.map((item ,index)=>(
-            <ProductItem key={index} id={item.id} image={item.image} name={item.name} price={item.price} />
+            <ProductItem key={index} id={item._id} image={item.image} name={item.name} price={item.price} />
           ))
         }
       </div>

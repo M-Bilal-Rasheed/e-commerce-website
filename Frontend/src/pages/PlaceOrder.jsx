@@ -36,6 +36,12 @@ const Placeorder = () => {
   const onSubmitHandler = async (event) => {
     event.preventDefault()
 
+    if (!token) {
+      toast.info('Please log in to place your order')
+      navigate('/login')
+      return
+    }
+
     try {
 
       let orderItems=[]
@@ -53,6 +59,12 @@ const Placeorder = () => {
         }
       }
        
+       if (orderItems.length === 0) {
+         toast.error('Your cart is empty')
+         navigate('/cart')
+         return
+       }
+
        let orderData={
         address:formData,
         items:orderItems,

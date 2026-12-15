@@ -10,6 +10,7 @@ import Orders from './pages/Orders'
 import Verify from './pages/Verify'
 import Cart from './pages/Cart'
 import Product from './pages/Product'
+import NotFound from './pages/NotFound'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import SearchBar from './components/SearchBar'
@@ -31,6 +32,7 @@ const App = () => {
         <Route path='/place-order' element={<Placeorder/>}/>
         <Route path='/orders' element={<Orders/>}/>
         <Route path='/verify' element={<Verify/>}/>
+        <Route path='*' element={<NotFound/>}/>
 
       </Routes>
       <Footer/>

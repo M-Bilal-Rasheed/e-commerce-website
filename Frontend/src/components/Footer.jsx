@@ -8,7 +8,7 @@ const Footer = () => {
         <div>
             <img src={assets.logo} className='mb-5 w-32' alt="" />
             <p className='w-full md:w-2/3 text-gray-600'>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque ex corporis, autem, commodi consequuntur veniam sapiente error nihil voluptatibus in modi hic odit recusandae quis animi illo officiis praesentium repellendus.
+                Forever brings you comfortable, well-made clothing for men, women and kids, delivered to your door with easy returns.
             </p>
         </div>
         <div>

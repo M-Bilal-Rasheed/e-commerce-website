@@ -17,7 +17,7 @@ const LatestCollection = () => {
             <div className='text-center py-8 text-3xl'>
                 <Title text1={'LATEST'} text2={'COLLECTION'} />
                 <p className='w-3/4 m-auto text-xs sm:text-sm md:text-base text-gray-600'>
-                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eos tempora neque autem, vitae provident aliquid.
+                    Fresh styles just added to the store, from everyday basics to seasonal favourites.
                 </p>
             </div>
             {/* rendering products */}

@@ -13,10 +13,10 @@ const About = () => {
       <div className='my-10 flex flex-col md:flex-row gap-16'>
          <img className='w-full md:max-w-[450px]' src={assets.about_img} alt="" />
          <div className='flex flex-col justify-center gap-6 md:w-2/4 text-gray-600'>
-         <p> Eligendi consequatur dicta, autem nemo dolor commodi, pariatur cupiditate unde delectus minus nesciunt laborum blanditiis veritatis! Non, ut dolores.</p>
-         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis commodi quidem quas mollitia perspiciatis iste? Veritatis explicabo exercitationem eos atque culpa praesentium tempora nesciunt, corrupti ullam nobis eum impedit odit!</p>
+         <p>Forever started with a simple idea: good clothes should be easy to find, fairly priced and made to last. We bring together everyday essentials and seasonal styles for the whole family in one place.</p>
+         <p>Every product is chosen for its fabric, fit and finish. From cotton tops to winter jackets, we check each item so you can shop with confidence.</p>
         <b className='text-gray-800'>Our Mission</b>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit consectetur, corrupti debitis libero et culpa alias dignissimos sit voluptate molestiae iste vel incidunt natus quos perferendis, modi ducimus? Inventore.</p>
+        <p>Our mission is to make shopping simple: clear prices, quality you can trust and support that is there when you need it.</p>
          </div>
       </div>
       

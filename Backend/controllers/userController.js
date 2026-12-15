@@ -16,7 +16,7 @@ const loginUser = async (req,res)=>{
     const user = await userModel.findOne({email})
 
     if(!user){
-     return res.json({success:false , message:"User already exists"})
+     return res.json({success:false , message:"User doesn't exist"})
     }
 
    const isMatch = await bcrypt.compare(password,user.password)
@@ -84,7 +84,8 @@ try {
    const {email , password} = req.body;
 
    if(email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD){
-       const token = jwt.sign(email+password,process.env.JWT_SECRET) 
+       // the token holds only a role, never the email or password, and expires
+       const token = jwt.sign({ role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '1d' })
       res.json({success:true , token })
       }
       else{

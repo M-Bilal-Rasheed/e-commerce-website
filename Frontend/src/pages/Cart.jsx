@@ -65,7 +65,8 @@ const Cart = () => {
         <div className='w-full sm:w-[450px]'>
           <CartTotal />
           <div className='w-full text-end'>
-            <button onClick={() => navigate('/place-order')} className='bg-black text-white text-sm my-8 px-8 py-3 cursor-pointer'>PROCEED TO CHECKOUT</button>
+            {cartData.length === 0 && <p className='mt-6 text-sm text-gray-500'>Your cart is empty.</p>}
+            <button disabled={cartData.length === 0} onClick={() => navigate('/place-order')} className='bg-black text-white text-sm my-8 px-8 py-3 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed'>PROCEED TO CHECKOUT</button>
           </div>
         </div>
       </div>

@@ -23,7 +23,19 @@ const Add = ({token}) => {
   const onsubmitHandler = async (e) => {
     e.preventDefault();
 
-  
+    if (!image1 && !image2 && !image3 && !image4) {
+      toast.error('Upload at least one image')
+      return
+    }
+    if (!(Number(price) > 0)) {
+      toast.error('Enter a price greater than 0')
+      return
+    }
+    if (sizes.length === 0) {
+      toast.error('Select at least one size')
+      return
+    }
+
     try {
 
       const formData = new FormData()
@@ -123,7 +135,7 @@ const Add = ({token}) => {
 
         <div>
           <p className='mb-2'>Product Price</p>
-          <input onChange={(e) => setPrice(e.target.value)} value={price} className='w-full px-3 py-2 sm:w-[120px]' type="Number" placeholder='25' />
+          <input onChange={(e) => setPrice(e.target.value)} value={price} className='w-full px-3 py-2 sm:w-[120px]' type="number" min="1" placeholder='25' required />
         </div>
 
       </div>
